@@ -1,0 +1,137 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\usepackage{enumitem}
+
+% Define colors
+\definecolor{mainblue}{HTML}{005691}
+\definecolor{lightgray}{HTML}{E0E0E0}
+\definecolor{footerbg}{HTML}{F0F0F0}
+
+\geometry{margin=1in}
+\graphicspath{{images/}}
+
+% Adjust itemize spacing for tighter lists
+\setlist[itemize]{leftmargin=*,noitemsep,topsep=0pt,partopsep=0pt,parsep=0pt}
+
+% Define a command for section titles
+\newcommand{\resSection}[1]{%
+    \vspace{0.8em}
+    {\RaggedRight\color{mainblue}\bfseries\Large #1\par}%
+    \rule{\textwidth}{0.4pt}%
+    \vspace{0.8em}
+}
+
+% Replicate the page border
+\AddToShipoutPictureBG{%
+    \tikz[remember picture,overlay] {%
+        \draw[line width=0.4pt, black] (current page.south west) rectangle (current page.north east);
+    }%
+}
+
+% Replicate the footer
+\AddToShipoutPictureBG{%
+    \tikz[remember picture,overlay] {%
+        \node[fill=footerbg, anchor=south west, minimum width=\paperwidth, minimum height=14pt] at (current page.south west) {};
+        \node[anchor=south west, xshift=1in, yshift=4pt, font=\small] at (current page.south west) {English - Hindi - Marathi};
+    }%
+}
+
+\begin{document}
+\thispagestyle{empty} % No page numbers
+
+% Name and Contact
+\begin{flushleft}
+    \color{mainblue}\bfseries\Huge Ajay Salunke
+    \par\vspace{0.2em}
+    \small
+    +919730685913 \textbar{} \href{mailto:salunkeajay2016@gmail.com}{salunkeajay2016@gmail.com} \textbar{} \href{https://www.linkedin.com/in/ajaysalunke}{LinkedIn}
+    \par\vspace{1.5em}
+\end{flushleft}
+
+% Profile Summary
+\resSection{PROFILE SUMMARY}
+\justify
+Application Security Tester with 1.7 years of experience in Microsoft 365 administration, endpoint security, and network security assessments. Skilled in vulnerability assessment, penetration testing, and secure SDLC practices, with proven expertise in attack surface reduction through device onboarding, IP whitelisting, and enforcing security policies using Sophos. Hands-on experience with Azure Active Directory and security tools such as Nmap, Nessus, OpenVAS, Burp Suite, and OWASP ZAP. Experienced in integrating security checks into CI/CD pipelines for DevSecOps implementation. Recognized contributor to bug bounty programs and multiple vulnerability disclosure initiatives.
+
+% Technical Skills
+\resSection{TECHNICAL SKILLS}
+\begin{itemize}[label=\textbullet, leftmargin=1.5em]
+    \item \textbf{Security Testing:} Vulnerability Assessment, Penetration Testing, Secure SDLC
+    \item \textbf{Tools:} Nmap, Nessus, OpenVAS, Burp Suite, OWASP ZAP, Wireshark, Metasploit
+    \item \textbf{Platforms:} Microsoft 365, Azure Active Directory, Sophos Endpoint Protection
+    \item \textbf{DevSecOps:} CI/CD Pipeline Security Integration
+    \item \textbf{Networking:} Port Scanning, IP Whitelisting, Network Exposure Analysis
+\end{itemize}
+
+% Work Experience
+\resSection{WORK EXPERIENCE}
+
+\begin{flushleft}
+    \textbf{IT Security engineer} \hfill \RaggedLeft Aug 2025 -- Present \\
+    \textit{Insiza Technologies}
+\end{flushleft}
+\begin{itemize}[label=\textbullet, leftmargin=1.5em]
+    \item Managed Microsoft 365 users, roles, licenses, and device onboarding via Azure Active Directory.
+    \item Performed network and server assessments, including open port scanning and service exposure analysis
+    \item Conducted Nmap scans to identify unnecessary services and reduce attack surface
+    \item Implemented IP whitelisting and access control for critical systems
+    \item Enforced Sophos endpoint security policies (user rules, device protection)
+    \item Documented findings and escalated recommendations to senior engineers
+\end{itemize}
+\vspace{0.5em} % Small space between jobs
+
+\begin{flushleft}
+    \textbf{IT Consultant} \hfill \RaggedLeft Nov 2023 -- Nov 2024 \\
+    \textit{Delusion Technologies}
+\end{flushleft}
+\begin{itemize}[label=\textbullet, leftmargin=1.5em]
+    \item Conducted system audits to identify gaps in IT processes and security controls.
+    \item Implemented risk mitigation strategies to improve compliance and operational efficiency.
+    \item Gained exposure to tools such as Wireshark, Metasploit, and SIEM solutions
+    \item Assisted in application issue analysis using OWASP ZAP and Burp Suite
+\end{itemize}
+\vspace{0.5em} % Small space between jobs
+
+\begin{flushleft}
+    \textbf{Security Researcher (Freelance)} \hfill \RaggedLeft Jan 2019-- Present
+\end{flushleft}
+\begin{itemize}[label=\textbullet, leftmargin=1.5em]
+    \item Actively contributed as a Bug Bounty Hunter on platforms like Bug crowd
+    \item Collaborated with organizations including Samsung, Under Amour, Pantheon, Seek.com, MapMyWalk
+    \item Submitted detailed vulnerability reports with impact analysis and remediation guidance
+    \item Identified and reported critical vulnerabilities such as
+    \begin{itemize}[label=\textbullet, leftmargin=3em] % Increased leftmargin for inner list
+        \item Missing SPF and DMARC records (email spoofing risks)
+        \item Session expiration issues
+        \item Token leaks caused by third-party integrations.
+    \end{itemize}
+    \item Received acknowledgements, Hall of Fame recognition, and monetary rewards.
+\end{itemize}
+
+% Education
+\resSection{EDUCATION}
+
+\begin{flushleft}
+    \textbf{Bharati Vidyapeeth (DU) College of Engineering} \hfill \RaggedLeft Pune,\\
+    Maharashtra \hfill \RaggedLeft Nov 2021 -- May \\
+    \textit{Bachelor of Technology, Information Technology} \hfill \RaggedLeft 2024
+\end{flushleft}
+\vspace{0.5em} % Small space between education entries
+
+\begin{flushleft}
+    \textbf{Government Polytechnic Pune} \hfill \RaggedLeft Pune,\\
+    Maharashtra \hfill \RaggedLeft Aug 2017 -- Nov \\
+    \textit{Diploma in Information Technology} \hfill \RaggedLeft 2021
+\end{flushleft}
+
+\end{document}

@@ -1,0 +1,96 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+
+% Define a light gray color for section headers
+\definecolor{sectiongray}{rgb}{0.9,0.9,0.9}
+
+% Custom environment for section headers with a gray background
+\newenvironment{sectionbox}[1]{%
+  \par\vspace{1em}%
+  \begin{tcolorbox}[
+    boxsep=0pt,
+    left=6pt,
+    right=6pt,
+    top=3pt,
+    bottom=3pt,
+    arc=0pt,
+    auto outer arc=false,
+    colback=sectiongray,
+    colframe=sectiongray,
+    grow to right by=0pt,
+    grow to left by=0pt,
+    sharp corners
+  ]%
+  \textbf{#1}%
+  \end{tcolorbox}%
+  \vspace{0.5em}%
+}{%
+  \par%
+}
+
+\geometry{margin=1in}
+\graphicspath{{images/}}
+
+\begin{document}
+
+\begin{center}
+    {\Large\textbf{Sumit Shinde}} \\
+    \href{mailto:Sumitshende022@gmail.com}{|Sumitshende022@gmail.com|} \quad | \quad \href{tel:+918317282120}{|+91-8317282120|} \\
+    \vspace{0.1em} % Small vertical space
+    \textbf{Data Scientist}
+\end{center}
+
+\begin{sectionbox}{SUMMARY}
+\end{sectionbox}
+\Justifying
+Data Scientist with 3+ years of experience in building and deploying machine learning models using Python and SQL. Skilled in regression, classification, clustering, NLP, deep learning, computer vision, and large language models (LLMs with RAG). Hands-on experience with tools like Scikit-learn, TensorFlow, PyTorch, NLTK. Strong in database management (MS SQL, MySQL, MongoDB) and cloud services (AWS). Experienced in working with Adobe Clickstream data, Power BI, Excel, and Git. Good at team management, client communication, and delivering data-driven solutions.
+
+\begin{sectionbox}{TECHNICAL SKILLS}
+\end{sectionbox}
+\begin{itemize}
+    \item \textbf{Languages}- (Python, SQL)
+    \item \textbf{Machine Learning}- (Regression, Classification, Clustering, Decision Tree, Boosting Algorithms, NLP, Deep Learning, Computer Vision, Large Language Models(LLM), Machine Learning, RAG)
+    \item \textbf{ML Tools} - (PyTorch, Tensorflow, Scikit Learn, NLTK, Langchain, Power BI)
+    \item \textbf{Database}- MS SQL, MySQL, SQLite, MongoDB
+    \item \textbf{Cloud Technologies}-Amazon Web Services (AWS)
+    \item \textbf{Others} - (Adobe clickstream data, Microsoft Excel, ADO, Project \& Team Management, Client Communication, Strategic planning, Git)
+\end{itemize}
+
+\begin{sectionbox}{EXPERIENCE DETAILS}
+\end{sectionbox}
+\Justifying
+Currently working at ANUTHAM TECHNOLOGIES PRIVATE LIMITED as a Data Scientist \hfill May 2022 to Present
+
+\begin{sectionbox}{PROJECTS}
+\end{sectionbox}
+\begin{itemize}
+    \item \textbf{Customer Segmentation, Lookalike Targeting, and Personalized Campaigns} | Python, Clustering, Silhouette score, XGBoost, SHAP, SQL
+    \begin{itemize}
+        \item Enhanced online customer base by 3\% and improved customer activity by implementing personalized experiences for online and offline customers through customer segmentation. Leveraged clustering techniques and customer-level value propositions to achieve this. Additionally, increased campaign response rate by 12\% nationwide by building a purchase propensity model using Python, XGBoost, and SHAP, targeting only the most probable customers who haven't made purchases yet.
+    \end{itemize}
+    \item \textbf{Customer Profiling \& Trader Onboarding Process Improvement} | Python, SQL, NLP, Graph Database
+    \begin{itemize}
+        \item Improved trader onboarding and customer profiling using Neo4j and NLP. Used graph databases to refine onboarding, boosting \textbf{fraud detection} and efficiency. Developed a profiling system based on bank statements and phonebook data, applying \textbf{NER} and clustering for targeted marketing. Segmented new customers with bi-annual re-evaluation of model, increasing customer loans and transactions by 13\% and improving overall onboarding security.
+    \end{itemize}
+\end{itemize}
+
+\begin{sectionbox}{ACADEMIC DETAILS}
+\end{sectionbox}
+\begin{tabularx}{\textwidth}{l X l l}
+    \toprule
+    \textbf{Examination} & \textbf{University} & \textbf{Year} & \textbf{Percentage} \\
+    \midrule
+    BCA in Computer Application & Nagpur University, Pune & 2018-2021 & 66.21\% \\
+    \bottomrule
+\end{tabularx}
+
+\end{document}

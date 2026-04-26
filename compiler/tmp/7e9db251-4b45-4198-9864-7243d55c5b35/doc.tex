@@ -1,0 +1,154 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+
+% --- Configuration ---
+\geometry{margin=1in}
+\graphicspath{{images/}}
+
+% Define colors
+\definecolor{resumeblue}{RGB}{0, 71, 133} % Dark blue for names and titles
+\definecolor{lightgray}{RGB}{220, 220, 220} % For lines and borders
+
+% Set sans-serif font for the entire document
+\sffamily
+
+% Customize section titles
+\titleformat{\section}{\vspace{1em}\color{resumeblue}\Large\bfseries\raggedright}{\rule{0pt}{0pt}}{0em}{}
+\titlespacing*{\section}{0pt}{1.5em}{0.5em} % left, before, after
+
+% Custom list environments for consistent spacing
+\newlist{resumelist}{itemize}{5}
+\setlist[resumelist]{
+    label=\textbullet,
+    leftmargin=1.5em,
+    itemsep=0.2em,
+    parsep=0.2em,
+    topsep=0.5em,
+    partopsep=0em
+}
+\setlist[resumelist,2]{
+    label=\small\textbullet,
+    leftmargin=2.5em,
+    itemsep=0.1em,
+    parsep=0.1em,
+    topsep=0.3em
+}
+
+% Command for horizontal rule
+\newcommand{\resumerule}{\rule{\textwidth}{0.4pt}}
+
+% TikZ for page border and footer
+\AddToShipoutPictureBG{%
+    \begin{tikzpicture}[remember picture,overlay]
+    % Page border
+    \draw[line width=0.4pt, lightgray] (current page.north west) rectangle (current page.south east);
+    % Footer "English - Hindi - Marathi"
+    \node[anchor=south west, font=\fontsize{8}{9.6}\selectfont] at ([xshift=1in, yshift=1in]current page.south west) {English \textendash{} Hindi \textendash{} Marathi};
+    \end{tikzpicture}
+}
+
+\begin{document}
+
+% Name
+\noindent{\color{resumeblue}\Huge\bfseries Ajay Salunke}\\[0.5em]
+
+% Contact Info
+\noindent
+\href{tel:+919730685913}{+919730685913} \textbar\
+\href{mailto:salunkeajay2016@gmail.com}{salunkeajay2016@gmail.com} \textbar\
+\href{https://www.linkedin.com/in/ajaysalunke}{LinkedIn}
+\vspace{1em} % Add space after contact info
+
+\color{lightgray}\resumerule\color{black} % Line separating header from sections
+
+\section*{PROFILE SUMMARY}
+\Justifying % Justify text for the profile summary
+Application Security Tester with 1.7 years of experience in Microsoft 365 administration, endpoint security, and network security assessments. Skilled in vulnerability assessment, penetration testing, and secure SDLC practices, with proven expertise in attack surface reduction through device onboarding, IP whitelisting, and enforcing security policies using Sophos. Hands-on experience with Azure Active Directory and security tools such as Nmap, Nessus, OpenVAS, Burp Suite, and OWASP ZAP. Experienced in integrating security checks into CI/CD pipelines for DevSecOps implementation. Recognized contributor to bug bounty programs and multiple vulnerability disclosure initiatives.
+\RaggedRight % Revert to ragged right for lists etc.
+
+\vspace{1em}
+\color{lightgray}\resumerule\color{black}
+
+\section*{TECHNICAL SKILLS}
+\begin{resumelist}
+    \item \textbf{Security Testing:} Vulnerability Assessment, Penetration Testing, Secure SDLC
+    \item \textbf{Tools:} Nmap, Nessus, OpenVAS, Burp Suite, OWASP ZAP, Wireshark, Metasploit
+    \item \textbf{Platforms:} Microsoft 365, Azure Active Directory, Sophos Endpoint Protection
+    \item \textbf{DevSecOps:} CI/CD Pipeline Security Integration
+    \item \textbf{Networking:} Port Scanning, IP Whitelisting, Network Exposure Analysis
+\end{resumelist}
+
+\vspace{1em}
+\color{lightgray}\resumerule\color{black}
+
+\section*{WORK EXPERIENCE}
+\textbf{IT Security engineer} \hfill Aug 2025 \textendash{} Present \\
+Insiza Technologies
+\begin{resumelist}
+    \item Managed Microsoft 365 users, roles, licenses, and device onboarding via Azure Active Directory.
+    \item Performed network and server assessments, including open port scanning and service exposure analysis
+    \item Conducted Nmap scans to identify unnecessary services and reduce attack surface
+    \item Implemented IP whitelisting and access control for critical systems
+    \item Enforced Sophos endpoint security policies (user rules, device protection)
+    \item Documented findings and escalated recommendations to senior engineers
+\end{resumelist}
+
+\textbf{IT Consultant} \hfill Nov 2023 \textendash{} Nov 2024 \\
+Delusion Technologies
+\begin{resumelist}
+    \item Conducted system audits to identify gaps in IT processes and security controls.
+    \item Implemented risk mitigation strategies to improve compliance and operational efficiency.
+    \item Gained exposure to tools such as Wireshark, Metasploit, and SIEM solutions
+    \item Assisted in application issue analysis using OWASP ZAP and Burp Suite
+\end{resumelist}
+
+\textbf{Security Researcher (Freelance)} \hfill Jan 2019 \textendash{} Present
+\begin{resumelist}
+    \item Actively contributed as a Bug Bounty Hunter on platforms like Bug crowd
+    \item Collaborated with organizations including Samsung, Under Amour, Pantheon, Seek.com, MapMyWalk
+    \item Submitted detailed vulnerability reports with impact analysis and remediation guidance
+    \item Identified and reported critical vulnerabilities such as
+    \begin{resumelist}
+        \item Missing SPF and DMARC records (email spoofing risks)
+        \item Session expiration issues
+        \item Token leaks caused by third-party integrations.
+    \end{resumelist}
+    \item Received acknowledgements, Hall of Fame recognition, and monetary rewards.
+\end{resumelist}
+
+\vspace{1em}
+\color{lightgray}\resumerule\color{black}
+
+\section*{EDUCATION}
+\textbf{Bharati Vidyapeeth (DU) College of Engineering} \hfill Pune, \\
+Maharashtra \hfill Nov 2021 \textendash{} May 2024 \\
+\textit{Bachelor of Technology, Information Technology} \\
+\textit{2024}
+
+\vspace{0.5em} % Small vertical space between education entries
+
+\textbf{Government Polytechnic Pune} \hfill Pune, \\
+Maharashtra \hfill Aug 2017 \textendash{} Nov 2021 \\
+\textit{Diploma in Information Technology} \\
+\textit{2021}
+
+\vspace{1em}
+\color{lightgray}\resumerule\color{black}
+
+\section*{LANGUAGES}
+English \textendash{} Hindi \textendash{} Marathi
+
+\end{document}

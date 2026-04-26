@@ -1,0 +1,47 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=1in, bottom=1in, left=1.25in, right=1.25in]{geometry}
+\usepackage{fontspec}
+\usepackage{parskip}
+\setmainfont{Times New Roman}
+
+\pagestyle{empty}
+
+\begin{document}
+
+% Company Header
+\begin{center}
+    {\LARGE\textbf{{{company_name}}}}
+\end{center}
+
+\vspace{2em}
+
+% Letter Body
+\noindent Dear \textbf{{{candidate_name}}},
+
+\vspace{1em}
+
+We are pleased to offer you the position of \textbf{{{position}}} at \textbf{{{company_name}}}.
+
+\vspace{0.5em}
+
+\textbf{Internship Details:}
+\begin{itemize}
+    \item \textbf{Start Date:} {{start_date}}
+    \item \textbf{Duration:} {{duration}}
+    \item \textbf{Stipend:} \textbf{{{stipend}}}
+\end{itemize}
+
+{% if nda %}
+\vspace{0.5em}
+\textit{Please note: This offer is subject to signing a Non-Disclosure Agreement (NDA).}
+{% endif %}
+
+\vspace{2em}
+
+\noindent Sincerely,
+
+\vspace{1.5em}
+
+\noindent\textbf{{{company_name}}}
+
+\end{document}

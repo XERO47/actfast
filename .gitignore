@@ -1,0 +1,12 @@
+compiler/node_modules/
+compiler/__pycache__/
+compiler/*.pyc
+compiler/tectonic.exe
+letter-ai/node_modules/
+letter-ai/.next/
+letter-ai/.env
+letter-ai/.env.local
+letter-ai/dist/
+letter-ai/build/
+*.log
+.DS_Store

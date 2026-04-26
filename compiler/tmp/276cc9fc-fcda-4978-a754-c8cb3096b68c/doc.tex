@@ -1,0 +1,133 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\geometry{margin=0.75in}
+\graphicspath{{images/}}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=cyan,
+    breaklinks=true,
+}
+
+\AddToShipoutPictureBG{%
+    \begin{tikzpicture}[remember picture,overlay]
+        \draw[line width=3pt, blue!50!cyan, opacity=0.3] (current page.north east) -- ($(current page.north east)-(0.5in,0)$) -- ($(current page.north east)-(0in,0.5in)$) -- cycle;
+    \end{tikzpicture}
+}
+
+\begin{document}
+
+\begin{tcolorbox}[
+    width=\textwidth,
+    boxrule=0pt,
+    colback=blue!5!white,
+    arc=0pt,
+    outer arc=0pt,
+    top=5pt, bottom=5pt, left=10pt, right=10pt,
+    colframe=white
+]
+    \centering
+    \textbf{\huge John Doe} \\
+    \vspace{2pt}
+    \normalsize
+    \href{mailto:john.doe@email.com}{\texttt{john.doe@email.com}} \quad $|$ \quad (123) 456-7890 \quad $|$ \quad \href{https://linkedin.com/in/johndoe}{linkedin.com/in/johndoe} \quad $|$ \quad \href{https://johndoe.com}{johndoe.com}
+\end{tcolorbox}
+
+\vspace{10pt}
+\rule{\textwidth}{0.8pt}
+\vspace{10pt}
+
+\section*{Summary}
+\justify
+A highly motivated and results-oriented professional with X years of experience in [Your Field]. Seeking to leverage expertise in [Skill 1], [Skill 2], and [Skill 3] to contribute to a dynamic team at [Company Name]. Proven ability to lead projects, optimize processes, and deliver innovative solutions that meet or exceed organizational goals. Committed to continuous learning and professional growth within a challenging environment.
+
+\vspace{10pt}
+\rule{\textwidth}{0.4pt}
+\vspace{10pt}
+
+\section*{Education}
+\begin{flushleft}
+    \textbf{Master of Science in Computer Science} \hfill \textbf{May 2022} \\
+    University of Example, City, State \\
+    \textit{Specialization: Artificial Intelligence \& Machine Learning} \\
+    GPA: 3.9/4.0
+    \vspace{5pt}
+    \textbf{Bachelor of Science in Electrical Engineering} \hfill \textbf{May 2020} \\
+    Tech Institute, City, State \\
+    \textit{Minors: Software Development, Mathematics} \\
+    GPA: 3.8/4.0
+\end{flushleft}
+
+\vspace{10pt}
+\rule{\textwidth}{0.4pt}
+\vspace{10pt}
+
+\section*{Experience}
+\begin{flushleft}
+    \textbf{Senior Software Engineer} \hfill \textbf{Jun 2022 -- Present} \\
+    InnovateTech Solutions, City, State \\
+    \begin{itemize}
+        \item Led a team of 5 engineers in the development and deployment of a scalable cloud-based data processing platform, reducing processing time by 30\%.
+        \item Designed and implemented microservices using Python and Docker, improving system reliability and maintainability.
+        \item Collaborated with product managers and stakeholders to define project requirements and deliver features on schedule.
+        \item Optimized database queries and backend logic, resulting in a 20\% performance increase for critical applications.
+        \item Mentored junior engineers, fostering a collaborative and productive team environment.
+    \end{itemize}
+    \vspace{5pt}
+    \textbf{Software Engineer Intern} \hfill \textbf{May 2021 -- Aug 2021} \\
+    Global Systems Inc., City, State \\
+    \begin{itemize}
+        \item Developed automated testing scripts using Selenium, reducing manual testing effort by 40\%.
+        \item Contributed to front-end development of a customer portal using React.js and CSS.
+        \item Participated in code reviews and agile sprint planning meetings.
+    \end{itemize}
+\end{flushleft}
+
+\vspace{10pt}
+\rule{\textwidth}{0.4pt}
+\vspace{10pt}
+
+\section*{Skills}
+\begin{itemize}
+    \itemsep0em
+    \item \textbf{Programming Languages:} Python, Java, C++, JavaScript, SQL, R, Bash
+    \item \textbf{Frameworks/Libraries:} Django, Flask, React, Node.js, TensorFlow, PyTorch, scikit-learn
+    \item \textbf{Tools/Platforms:} Docker, Kubernetes, AWS, Git, Jenkins, Jira, LaTeX
+    \item \textbf{Databases:} PostgreSQL, MySQL, MongoDB, Redis
+    \item \textbf{Operating Systems:} Linux, macOS, Windows
+    \item \textbf{Methodologies:} Agile, Scrum, CI/CD, Object-Oriented Design (OOD)
+\end{itemize}
+
+\vspace{10pt}
+\rule{\textwidth}{0.4pt}
+\vspace{10pt}
+
+\section*{Projects}
+\begin{flushleft}
+    \textbf{Natural Language Processing API} \hfill \textbf{Oct 2022} \\
+    \textit{Personal Project}
+    \begin{itemize}
+        \item Developed a RESTful API using Flask and spaCy for text analysis, sentiment analysis, and named entity recognition.
+        \item Deployed the API on an AWS EC2 instance, demonstrating practical cloud deployment skills.
+    \end{itemize}
+    \vspace{5pt}
+    \textbf{Stock Price Predictor using Machine Learning} \hfill \textbf{Mar 2022} \\
+    \textit{Academic Project}
+    \begin{itemize}
+        \item Implemented a Long Short-Term Memory (LSTM) neural network in TensorFlow to predict stock prices based on historical data.
+        \item Achieved a 70\% prediction accuracy on test data, outperforming baseline models.
+    \end{itemize}
+\end{flushleft}
+
+\end{document}

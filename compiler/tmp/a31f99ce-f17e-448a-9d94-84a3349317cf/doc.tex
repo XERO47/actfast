@@ -1,0 +1,158 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins} % Added to fix the 'enhanced' key error
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+
+\definecolor{brandred}{HTML}{C41E3A}
+\definecolor{tableheaderbg}{HTML}{F0F8FF}
+\definecolor{rowodd}{HTML}{F8F8F8}
+\definecolor{roweven}{HTML}{FFFFFF}
+
+\geometry{margin=1in}
+\graphicspath{{images/}}
+
+\begin{document}
+\thispagestyle{empty}
+
+\begin{tikzpicture}[remember picture,overlay]
+    % Top-left black triangle
+    \fill[black] (current page.north west) -- ($(current page.north west) + (2cm,0)$) -- ($(current page.north west) + (0,-1.2cm)$) -- cycle;
+
+    % Top-right red element (shape with inward arc)
+    \path[fill=brandred] (current page.north east) -- ++(-4.5cm,0) coordinate (p1)
+                            -- ++(0,-0.4cm) coordinate (p2)
+                            arc (-90:-180:0.4cm) coordinate (p3)
+                            -- ++(-0.2cm,0) coordinate (p4)
+                            -- ($(current page.north east) + (0,-0.9cm)$) -- cycle;
+    \node[anchor=north east, text=white, font=\small, align=right] at ($(current page.north east) + (-2.2cm,-0.45cm)$) {U93090PN2018PTC180415};
+
+    % Bottom red bar (full width)
+    \fill[brandred] (current page.south west) rectangle ($(current page.south east) + (0,1.2cm)$);
+
+    % Bottom-left black triangle (overlay on red bar)
+    \fill[black] (current page.south west) -- ($(current page.south west) + (2cm,0)$) -- ($(current page.south west) + (0,1.2cm)$) -- cycle;
+
+    % Bottom-right black triangle (overlay on red bar)
+    \fill[black] (current page.south east) -- ($(current page.south east) + (-2cm,0)$) -- ($(current page.south east) + (0,1.2cm)$) -- cycle;
+
+    % Contact Information (on top of red bar)
+    \node[anchor=south west, text=white, font=\small, align=left, xshift=0.5in, yshift=0.6in] at (current page.south west) {%
+        Office No. A211, A-wing, Above Bank of Maharashtra, Megha Center, \\
+        Pune-Solapur Highway, Hadapsar, Pune-411 013
+    };
+    \node[anchor=south west, text=white, font=\small, align=left, xshift=0.5in, yshift=0.25in] at (current page.south west) {%
+        \textbf{hr@youngelementindia.com} \quad \textbf{www.youngelementindia.com} \quad \textbf{7796777905}
+    };
+
+    % Youngelement Logo (stylized Y + text)
+    \begin{scope}[shift={(current page.north west)}, xshift=1in, yshift=-0.9in]
+        % Stylized Y symbol
+        \path[fill=brandred] (-0.4cm,0.2cm) -- (0.4cm,0.2cm) -- (0cm,-0.4cm) -- cycle; % Red V part
+        \path[fill=black] (-0.05cm,-0.4cm) rectangle (0.05cm,-1.2cm); % Black stem part
+        % "OUNGELEMENT" text
+        \node[anchor=west, xshift=0.6cm, yshift=-0.25cm] {\fontsize{36}{40}\selectfont \textbf{OUNGELEMENT}};
+        % "INDIA PVT. LTD." text
+        \node[anchor=west, xshift=0.6cm, yshift=-0.9cm] {\fontsize{9}{10}\selectfont INDIA PVT. LTD.};
+    \end{scope}
+\end{tikzpicture}
+
+\vspace*{2in} % Push content down to avoid overlapping with top overlays
+
+\centering
+\parbox{\textwidth}{\Centering
+    \textbf{Youngelement India Private Limited}\\[3pt]
+    Office No. A-211, First Floor, A-wing, Above Bank of Maharashtra, Megha Center,\\[3pt]
+    Hadapsar, Pune - 411013
+}
+\vspace{0.3in}
+
+\begin{tcolorbox}[
+    enhanced,
+    colback=tableheaderbg,
+    colframe=white,
+    sharp corners,
+    boxsep=0pt,
+    left=0pt, right=0pt, top=5pt, bottom=5pt,
+    width=\textwidth,
+    valign=middle,
+    halign=center,
+    boxrule=0.5pt
+]
+\textbf{Payslip for the month of September 2025}
+\end{tcolorbox}
+\vspace{0.1in}
+
+\begin{center}
+\rowcolors{1}{roweven}{rowodd}
+\begin{tabularx}{0.9\textwidth}{|>{\arraybackslash}p{0.35\textwidth}|>{\arraybackslash}X|}
+    \hiderowcolors
+    \rowcolor{tableheaderbg}\textbf{Employee Name} & \textbf{Akshay Shivaji Deokate} \\
+    \showrowcolors
+    \hline
+    Employee Id & YI2631 \\
+    \hline
+    Designation & Software Tester \\
+    \hline
+    Date of Joining & 19/09/2022 \\
+    \hline
+    PAN Number & HXGPD6883L \\
+    \hline
+    Salary paid for days & 30 \\
+    \hline
+\end{tabularx}
+\end{center}
+\vspace{0.1in}
+
+\begin{center}
+\rowcolors{1}{roweven}{rowodd}
+\begin{tabularx}{0.9\textwidth}{|>{\arraybackslash}p{0.35\textwidth}|>{\raggedleft\arraybackslash}p{0.1\textwidth}|>{\arraybackslash}p{0.35\textwidth}|>{\raggedleft\arraybackslash}X|}
+    \hiderowcolors
+    \rowcolor{tableheaderbg}\textbf{Earnings} & \textbf{INR} & \textbf{Deduction} & \textbf{INR} \\
+    \showrowcolors
+    \hline
+    Basic Salary & 16000 & PT & 200 \\
+    \hline
+    HRA & 8000 & & \\
+    \hline
+    Medical Allowance & 2000 & & \\
+    \hline
+    Special Allowance & 14000 & & \\
+    \hline
+    \rowcolor{tableheaderbg}\textbf{Total Gross} & \textbf{40000} & \textbf{Total Deductions} & \textbf{200} \\
+    \hline
+\end{tabularx}
+\end{center}
+\vspace{0.1in}
+
+\noindent\textbf{Net Salary: 39800 (Thirty-Nine Thousand Eight Hundred only)}
+\vspace{0.5in}
+
+\begin{flushright}
+    \parbox{5cm}{
+        \centering
+        \begin{tikzpicture}
+            \node[circle, draw=brandred, very thick, minimum size=2.5cm, align=center, text width=2cm, font=\bfseries\sffamily] (stamp) {%
+                {\fontsize{7}{8}\selectfont YOUNGELEMENT\par
+                INDIA PRIVATE LIMITED\par
+                PUNE\par
+                U93090PN2018PTC180415\par
+                **}
+            };
+        \end{tikzpicture}
+        \vspace{0.5cm}
+        \rule{4cm}{0.4pt} \\
+        \textbf{Authorized Signatory}
+    }
+\end{flushright}
+
+\end{document}

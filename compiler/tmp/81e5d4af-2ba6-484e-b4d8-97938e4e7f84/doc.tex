@@ -1,0 +1,170 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\usepackage{tikz} % Included as per standard packages list
+
+% Define a tcolorbox style for the header
+\tcbset{
+    headerstyle/.style={
+        colback=blue!10!white, % Light blue background
+        colframe=blue!50!black, % Darker blue frame
+        boxsep=0pt,
+        top=4pt, bottom=4pt, left=8pt, right=8pt,
+        arc=0pt, outer arc=0pt,
+        valign=center,
+        halign=center,
+        nobeforeafter % Corrected key for removing vertical space before and after
+    }
+}
+
+\geometry{margin=1in}
+\graphicspath{{images/}}
+
+\begin{document}
+
+% Header
+\begin{center}
+    \begin{tcolorbox}[headerstyle]
+        \centering
+        \vspace{-0.5em} % Adjust vertical spacing
+        \Huge\textbf{Komal Virkar}\\[0.5em]
+        \large Pune, India
+        \vspace{-0.5em}
+    \end{tcolorbox}
+    \vspace{0.2em}
+    \small
+    \href{mailto:kkommalvirkar@gmail.com}{kkommalvirkar@gmail.com} \textperiodcentered \
+    +91 9637753534
+\end{center}
+
+\vspace{0.5em}
+
+\section*{Professional Summary}
+\rule{\textwidth}{0.4pt}
+\vspace{0.5em}
+\justify
+I have 4+ years of experience leveraging DevOps and SRE principles to automate, optimize, and secure critical insurance operations and claims platforms. My expertise spans designing and implementing robust CI/CD pipelines, cloud infrastructure management, data validation, system integration, and ensuring high availability and compliance for Property \&\ Casualty, Life, and Disability insurance systems. I consistently deliver high-quality, compliant solutions while meeting stringent SLAs.
+
+\vspace{1em}
+
+\section*{Skills}
+\rule{\textwidth}{0.4pt}
+\vspace{0.5em}
+
+\textbf{Core Operational \&\ DevOps Concepts}
+\begin{itemize}
+    \item CI/CD Pipelines \&\ Workflow Automation
+    \item Infrastructure as Code (IaC) \&\ Cloud Provisioning
+    \item Site Reliability Engineering (SRE) Principles
+    \item Data Validation Pipelines \&\ Quality Assurance Automation
+    \item Cloud Security \&\ Regulatory Compliance Automation (KYC / Data Security)
+    \item Performance Monitoring, Alerting \&\ Incident Management
+    \item Containerization (Docker) \&\ Orchestration (Kubernetes -- Exposure)
+    \item Root Cause Analysis \&\ Problem Solving
+    \item Cross-Functional Collaboration \&\ Technical Communication
+\end{itemize}
+
+\vspace{0.5em}
+
+\textbf{Technical Proficiency}
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+    \textbf{Cloud/Ops Concepts:} & AWS/Azure (Proficient), GCP (Exposure), Kubernetes (Exposure), Docker \\
+    \textbf{IaC \&\ Config Mgmt:} & Terraform/CloudFormation (Principles), Ansible/Puppet (Exposure) \\
+    \textbf{Scripting \&\ Data:} & Python (Intermediate), Bash, SQL, Data Pipelines (ETL) \\
+    \textbf{Monitoring \&\ Logging:} & Prometheus, Grafana, ELK Stack (Principles) \\
+    \textbf{Tools \&\ Methodologies:} & Git (Advanced), Jenkins/GitLab CI, JIRA, Agile/Scrum \\
+    \textbf{Insurance Systems:} & Policy/Claims APIs, Core Insurance Platforms (Configuration \&\ Integration) \\
+\end{tabularx}
+
+\vspace{1em}
+
+\section*{Professional Experience}
+\rule{\textwidth}{0.4pt}
+\vspace{0.5em}
+
+\textbf{DevOps Engineer / Site Reliability Specialist} \hfill \textbf{Dec 2022 -- Feb 2025} \\
+Principal Global Services, Pune
+\begin{itemize}
+    \item Designed and implemented CI/CD pipelines for automated deployment and configuration of client benefit platforms on cloud infrastructure.
+    \item Engineered automated data validation pipelines using cloud services for employee enrollment and benefit structures, ensuring data integrity and compliance.
+    \item Integrated automated security and compliance checks (e.g., KYC, regulatory) into CI/CD workflows, enhancing platform security and auditability.
+    \item Developed IaC scripts (e.g., Terraform, CloudFormation principles) for automated provisioning and configuration management of brokerage and commission modules.
+    \item Led cross-functional initiatives to integrate claims adjudication systems via APIs and message queues, optimizing end-to-end operational workflows.
+    \item Deployed and managed comprehensive monitoring (e.g., Prometheus, Grafana) and logging (e.g., ELK stack principles) solutions, achieving 99.9\% uptime and data accuracy.
+    \item Streamlined deployment and release processes through automation, achieving a 20\% reduction in onboarding and claims readiness turnaround time.
+\end{itemize}
+
+\vspace{0.5em}
+
+\textbf{Cloud Automation Engineer / SRE Associate} \hfill \textbf{Feb 2021 -- Nov 2022} \\
+WNS, Pune
+\begin{itemize}
+    \item Engineered and maintained automation scripts for P\&C insurance systems, including claims processing and underwriting platforms across diverse lines of business (LOBs).
+    \item Designed and implemented automated data pipelines (ETL) on cloud platforms for extracting, transforming, and analyzing loss histories and claims records.
+    \item Developed Python/Bash scripts for automated data extraction, synchronization, and API integration with carrier portals and internal P\&C systems.
+    \item Automated the generation and secure delivery of Loss Run (LR) reports, integrating with stakeholder communication platforms and ensuring SLA adherence.
+    \item Managed configuration and automated deployment of P\&C applications (BAUT, Workers\textquotesingle{} Compensation (WCOM), Property, General Liability) using version-controlled IaC principles.
+    \item Implemented automated data quality checks and real-time monitoring within data pipelines, collaborating with engineering teams to resolve discrepancies.
+    \item Monitored and optimized system performance using SRE best practices, consistently meeting quality, productivity, and turnaround benchmarks.
+\end{itemize}
+
+\vspace{0.5em}
+
+\textbf{Junior DevOps Analyst / Technical Operations Specialist} \hfill \textbf{Oct 2018 -- Nov 2019} \\
+Wipro, Pune
+\begin{itemize}
+    \item Developed and maintained automation scripts for processing and validating high-volume customer service requests, ensuring system reliability in an SLA-driven environment.
+    \item Assisted in implementing automated data validation routines across integrated systems to ensure accuracy before service activation.
+    \item Utilized incident management systems (e.g., JIRA) to collaborate with engineering teams, rapidly resolving escalations and service-related issues.
+    \item Contributed to and maintained operational runbooks and documentation for system deployments and incident response, ensuring compliance and quality benchmarks.
+\end{itemize}
+
+\vspace{1em}
+
+\section*{Education}
+\rule{\textwidth}{0.4pt}
+\vspace{0.5em}
+
+\textbf{M.Sc. in Computer Science} \hfill \textbf{2019} \\
+Shivaji University, Kolhapur
+
+\vspace{1em}
+
+\section*{Training \&\ Professional Development}
+\rule{\textwidth}{0.4pt}
+\vspace{0.5em}
+
+\begin{itemize}
+    \item AWS Certified Cloud Practitioner (Completed)
+    \item DevOps Fundamentals: CI/CD \&\ Automation
+    \item Advanced Microsoft Excel for Data Analysis \&\ Reporting
+    \item Assertive Communication \&\ Professional Accountability
+    \item LinkedIn Learning -- Advanced DevOps \&\ SRE Practices
+\end{itemize}
+
+\vspace{1em}
+
+\section*{Awards \&\ Achievements}
+\rule{\textwidth}{0.4pt}
+\vspace{0.5em}
+
+\begin{itemize}
+    \item Rising Star Award -- Principal Global Services
+    \item Star of the Month for:
+    \begin{itemize}
+        \item 104\% Productivity
+        \item 100\% Quality
+        \item 100\% Attendance
+        \item Zero Process-Related Errors
+    \end{itemize}
+\end{itemize}
+
+\end{document}

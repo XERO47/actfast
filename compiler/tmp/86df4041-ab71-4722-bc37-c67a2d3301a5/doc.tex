@@ -1,0 +1,158 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+\usepackage{booktabs}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+
+\geometry{margin=1in}
+\graphicspath{{images/}}
+
+\definecolor{brandred}{HTML}{C41E3A}
+\definecolor{brandgrey}{HTML}{666666}
+
+\pagestyle{empty} % No page numbers
+
+% TikZ for background elements (corner decorations and footer)
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    % Top right red shape
+    \fill[brandred] (current page.north east) -- ++(-3cm,0) arc (90:180:3cm) -- (current page.north east);
+    \node[white, font=\tiny, anchor=east] at ([xshift=-0.5cm, yshift=-0.5cm]current page.north east) {U93090PN2018PTC180415};
+
+    % Bottom left red shape
+    \fill[brandred] (current page.south west) -- ++(0,3cm) arc (180:270:3cm) -- (current page.south west);
+
+    % Bottom right red shape
+    \fill[brandred] (current page.south east) -- ++(-3cm,0) arc (90:0:3cm) -- (current page.south east);
+
+    % Bottom red bar for footer
+    \fill[brandred] (current page.south west) rectangle (current page.south east) ++(0, 1.5cm);
+
+    % Contact info above the red bar
+    \node[anchor=south west, text=brandgrey, font=\small, xshift=1.5cm, yshift=1.7cm, align=left] at (current page.south west) {
+        Office No. A211, A-wing, Above Bank of Maharashtra, Megha Center,\\
+        Pune-Solapur Highway, Hadapsar, Pune-411 013
+    };
+    \node[anchor=south west, text=brandgrey, font=\small, xshift=1.5cm, yshift=0.9cm, align=left] at (current page.south west) {
+        hr@youngelementindia.com \quad www.youngelementindia.com \quad 7796777905
+    };
+  \end{tikzpicture}
+}
+
+\begin{document}
+
+% Header content (Logo simulation)
+\begin{flushleft}
+    \vspace*{0.5cm} % Space from top edge
+    \hspace*{0.5cm} % Horizontal indent
+    \begin{tikzpicture}[baseline=(logo.base)]
+        % Left Y-shape
+        \fill[brandred] (0,0) rectangle (0.15cm, 0.7cm);
+        \fill[brandred] (0.15cm,0.7cm) -- (0.45cm,0.7cm) -- (0.15cm,0.4cm) -- cycle; % Top-right arm
+        \fill[brandred] (0.15cm,0.3cm) -- (0.45cm,0.3cm) -- (0.15cm,0cm) -- cycle; % Bottom-right arm
+
+        % Second V-shape (simulating the M or E)
+        \fill[brandred] (0.5cm,0) rectangle (0.65cm, 0.7cm);
+        \fill[brandred] (0.65cm,0.7cm) -- (0.95cm,0.7cm) -- (0.65cm,0.4cm) -- cycle;
+        \fill[brandred] (0.65cm,0.3cm) -- (0.95cm,0.3cm) -- (0.65cm,0cm) -- cycle;
+
+        \node[anchor=west, xshift=1cm, yshift=0.35cm, font=\bfseries\Huge, inner sep=0pt] (logo) at (0,0) {\textcolor{brandgrey}{YOUNGELEMENT}};
+        \node[anchor=west, xshift=1cm, yshift=-0.05cm, font=\bfseries\large, inner sep=0pt] at (0,0) {\textcolor{brandgrey}{INDIA PVT. LTD.}};
+    \end{tikzpicture}
+\end{flushleft}
+\vspace*{1cm} % Space below logo
+
+% Company Name and Address
+\begin{center}
+    \Large\textbf{Youngelement India Private Limited}\\[0.2cm]
+    \normalsize
+    Office No. A-211, First Floor, A-wing, Above Bank of Maharashtra, Megha Center,\\
+    Hadapsar, Pune - 411013
+\end{center}
+\vspace*{0.5cm}
+
+% Main Payslip content block (using tcolorbox for subtle rounded border)
+\begin{tcolorbox}[
+    enhanced,
+    boxsep=0pt,
+    left=1em, right=1em, top=1em, bottom=1em,
+    colback=white,
+    colframe=gray!20, % Light grey frame color
+    boxrule=0.5pt,
+    arc=3mm, outer arc=3mm % Rounded corners
+]
+    \centering
+    \textbf{Payslip for the month of September 2025}
+    \vspace*{0.5cm}
+
+    % Employee Details Table
+    \begin{tabularx}{\textwidth}{@{}p{0.3\textwidth}X@{}}
+        \arrayrulecolor{gray!40} % Light grey rules for tables
+        \toprule
+        Employee Name & Akshay Shivaji Deokate \\
+        Employee Id & YI2631 \\
+        Designation & Software Tester \\
+        Date of Joining & 19/09/2022 \\
+        PAN Number & HXGPD6883L \\
+        Salary paid for days & 30 \\
+        \bottomrule
+    \end{tabularx}
+    \vspace*{0.5cm}
+
+    % Earnings & Deductions Table
+    \begin{tabularx}{\textwidth}{@{}l r l r @{}}
+        \arrayrulecolor{gray!40} % Light grey rules for tables
+        \toprule
+        \textbf{Earnings} & \textbf{INR} & \textbf{Deduction} & \textbf{INR} \\
+        \midrule
+        Basic Salary & 16000 & PT & 200 \\
+        HRA & 8000 & & \\
+        Medical Allowance & 2000 & & \\
+        Special Allowance & 14000 & & \\
+        \midrule
+        \textbf{Total Gross} & \textbf{40000} & \textbf{Total Deductions} & \textbf{200} \\
+        \bottomrule
+    \end{tabularx}
+    \vspace*{0.5cm}
+
+    \justify
+    \textbf{Net Salary:} 39800 (Thirty-Nine Thousand Eight Hundred only)
+
+\end{tcolorbox}
+\vspace*{1cm}
+
+% Signature Area (Stamp and Signature)
+\begin{flushright}
+    \begin{minipage}[t]{0.4\textwidth} % Stamp part
+        \centering
+        \vspace*{0.5cm} % Vertical position adjustment
+        \begin{tikzpicture}
+            \draw[gray, line width=0.5pt] (0,0) circle (1.5cm); % Outer circle
+            \draw[gray, line width=0.5pt] (0,0) circle (1.3cm); % Inner circle
+            % Centered text within the stamp to approximate the circular text
+            \node[font=\tiny\bfseries, text=black!70] at (0, 0.7cm) {YOUNGELEMENT};
+            \node[font=\tiny\bfseries, text=black!70] at (0, 0.4cm) {INDIA PRIVATE};
+            \node[font=\tiny\bfseries, text=black!70] at (0, 0.1cm) {LIMITED};
+            \node[font=\tiny\bfseries, text=black!70] at (0, -0.2cm) {PUNE};
+            \node[font=\tiny\bfseries, text=black!70] at (0, -0.5cm) {U93090PN2018PTC180415};
+            \node[font=\tiny\bfseries, text=black!70] at (0, -0.8cm) {*};
+        \end{tikzpicture}
+    \end{minipage}%
+    \hspace*{1cm}% Separator between stamp and signature
+    \begin{minipage}[t]{0.4\textwidth} % Signature part
+        \raggedleft % Aligns to the right within the minipage
+        \vspace*{1.5cm} % Adjust vertical position to roughly match stamp's center
+        \textbf{\fontsize{30pt}{36pt}\selectfont\itshape Yaures}\\[-0.2cm] % Signature itself
+        \rule{3cm}{0.4pt} % Signature line
+    \end{minipage}
+\end{flushright}
+\vspace*{1cm} % Space before footer (which is an overlay)
+
+\end{document}

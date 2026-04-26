@@ -1,0 +1,165 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+\usepackage{tikz}
+
+% Define colors from the image
+\definecolor{brandred}{HTML}{C41E3A} % Matching the red color
+\definecolor{lightgray}{HTML}{EEEEEE} % Background for tables
+\definecolor{darkgray}{HTML}{555555} % Text, lines for logo/stamp
+
+\geometry{margin=1in}
+\graphicspath{{images/}}
+
+% TikZ setup for tcolorbox
+\tcbset{
+  boxrule=0.1pt, % A small visible rule to define outer box
+  arc=3mm,
+  outer arc=3mm,
+  colback=lightgray,
+  colframe=lightgray,
+  top=2mm, bottom=2mm, left=3mm, right=3mm,
+  parbox=false % Ensures content is not forced into a parbox, allowing tabularx to size correctly
+}
+
+\begin{document}
+\thispagestyle{empty} % No page numbers
+
+% TikZ for corner shapes and footer
+\AddToShipoutPictureBG{%
+  \begin{tikzpicture}[remember picture,overlay]
+    % Top Right Corner Shape
+    \fill[brandred] (current page.north east) -- ([xshift=-3.5cm, yshift=0cm]current page.north east) -- ([xshift=0cm, yshift=-4.5cm]current page.north east) -- cycle;
+    % Bottom Left Corner Shape
+    \fill[brandred] (current page.south west) -- ([xshift=3.5cm, yshift=0cm]current page.south west) -- ([xshift=0cm, yshift=4.5cm]current page.south west) -- cycle;
+    % Bottom Red Bar
+    \fill[brandred] (current page.south west) rectangle ([xshift=\paperwidth,yshift=0.7in]current page.south west);
+
+    % Top right identification number
+    \node[anchor=north east, font=\tiny, text=darkgray, xshift=-0.5in, yshift=-0.5in] at (current page.north east) {U93090PN2018PTC180415};
+
+    % Company logo (simulated)
+    \node[anchor=north west, xshift=1in, yshift=-1in] at (current page.north west) {
+      \begin{tikzpicture}
+        \fill[brandred] (0,0) -- (0.3cm,0.6cm) -- (0.6cm,0cm) -- cycle;
+        \draw[darkgray,line width=0.8pt] (0.6cm,0.3cm) -- (1.6cm,0.3cm);
+        \node[anchor=west, xshift=1.7cm] at (0,0.3cm) {\color{darkgray}\fontsize{18pt}{18pt}\selectfont\textbf{YOUNGELEMENT}};
+        \node[anchor=west, xshift=1.7cm, yshift=-0.5em] at (0,0.3cm) {\color{darkgray}\fontsize{8pt}{8pt}\selectfont INDIA PVT. LTD.};
+      \end{tikzpicture}
+    };
+
+    % Footer details
+    \node[anchor=south west, text=white, font=\small, xshift=1in, yshift=0.35in] at (current page.south west) {
+        Office No. A211, A-wing, Above Bank of Maharashtra, Megha Center, \\
+        Pune-Solapur Highway, Hadapsar, Pune-411 013
+    };
+    \node[anchor=south west, text=white, font=\small, xshift=1in, yshift=0.15in] at (current page.south west) {
+        % Email icon
+        \raisebox{-0.2ex}{\tikz[scale=0.15, white, line width=0.8pt]\draw (0,0) circle (0.5); \node at (0,0) {@};}
+        \hspace{1mm}hr@youngelementindia.com
+        \hspace{1cm}
+        % Website icon
+        \raisebox{-0.2ex}{\tikz[scale=0.15, white, line width=0.8pt]\draw (-0.5,-0.5) rectangle (0.5,0.5); \node at (0,0) {W};}
+        \hspace{1mm}www.youngelementindia.com
+        \hspace{1cm}
+        % Phone icon
+        \raisebox{-0.2ex}{\tikz[scale=0.15, line width=0.8pt, white]
+          \draw (0,0) circle (0.5); % Outer circle
+          \draw (-0.2, -0.25) rectangle (0.2, 0.25); % Handset body
+          \draw (0,0.25) -- (0,0.35); % Receiver part
+          \draw (-0.1,-0.25) -- (0.1,-0.25); % Mouthpiece top line
+          \draw (-0.1,0.25) -- (0.1,0.25); % Receiver bottom line
+        }
+        \hspace{1mm}7796777905
+    };
+  \end{tikzpicture}
+}
+
+\vspace*{2cm} % Space for the logo and top text
+\begin{center}
+    \fontsize{14pt}{16pt}\selectfont\textbf{Youngelement India Private Limited}\par
+    \vspace{2mm}
+    \fontsize{10pt}{12pt}\selectfont Office No. A-211, First Floor, A-wing, Above Bank of Maharashtra, Megha Center, \\
+    Hadapsar, Pune - 411013
+\end{center}
+
+\vspace{0.8cm}
+
+\begin{center}
+    \textbf{Payslip for the month of September 2025}
+\end{center}
+
+\vspace{0.4cm}
+
+% Employee Details Table
+\begin{tcolorbox}[width=\textwidth]
+  \begin{tabularx}{\textwidth}{@{}lX@{}}
+    \rowcolor{lightgray!70} \textbf{Employee Name} & Akshay Shivaji Deokate \\
+    \addlinespace[1mm]
+    Employee Id & YI2631 \\
+    \addlinespace[1mm]
+    Designation & Software Tester \\
+    \addlinespace[1mm]
+    Date of Joining & 19/09/2022 \\
+    \addlinespace[1mm]
+    PAN Number & HXGPD6883L \\
+    \addlinespace[1mm]
+    Salary paid for days & 30 \\
+  \end{tabularx}
+\end{tcolorbox}
+
+\vspace{0.8cm}
+
+% Earnings and Deductions Table
+\begin{tcolorbox}[width=\textwidth]
+  \begin{tabularx}{\textwidth}{@{}l r @{\hskip 2cm} l r@{}} % Adjusted hskip for visual balance
+    \rowcolor{lightgray!70} \textbf{Earnings} & \textbf{INR} & \textbf{Deduction} & \textbf{INR} \\
+    \addlinespace[1mm]
+    Basic Salary & 16000 & PT & 200 \\
+    \addlinespace[1mm]
+    HRA & 8000 & & \\
+    \addlinespace[1mm]
+    Medical Allowance & 2000 & & \\
+    \addlinespace[1mm]
+    Special Allowance & 14000 & & \\
+    \addlinespace[1mm]
+    \arrayrulecolor{darkgray}\midrule[0.4pt] % Subtle line before totals
+    \textbf{Total Gross} & \textbf{40000} & \textbf{Total Deductions} & \textbf{200} \\
+  \end{tabularx}
+\end{tcolorbox}
+
+\vspace{0.4cm}
+
+\textbf{Net Salary: 39800 (Thirty-Nine Thousand Eight Hundred only)}
+
+\vspace{1cm}
+
+\begin{flushright}
+  \begin{minipage}{0.4\textwidth}
+    \centering
+    % Simulated Company Stamp
+    \begin{tikzpicture}
+      \draw[darkgray, thick] (0,0) circle (1.2cm);
+      \draw[darkgray, thick] (0,0) circle (1.0cm);
+      \node[darkgray, font=\tiny, align=center, text width=2cm] at (0, 0.4cm) {YOUNGELEMENT};
+      \node[darkgray, font=\tiny, align=center, text width=2cm] at (0, 0.15cm) {INDIA PRIVATE LIMITED};
+      \node[darkgray, font=\tiny, align=center, text width=2cm] at (0, -0.1cm) {PUNE};
+      \node[darkgray, font=\tiny, align=center, text width=2cm] at (0, -0.35cm) {U93090PN2018PTC180415};
+      \node[darkgray, font=\tiny, align=center, text width=2cm] at (0, -0.6cm) {\textbf{**}};
+    \end{tikzpicture}
+    \vspace{0.5cm}
+    \rule{0.8\textwidth}{0.4pt}
+    \small Signature
+  \end{minipage}
+\end{flushright}
+
+\vspace{2cm} % Ensure enough space before the footer takes over
+\end{document}

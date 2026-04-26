@@ -1,0 +1,96 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{ragged2e}
+\usepackage{booktabs}
+\usepackage{tcolorbox}
+\usepackage{tabularx}
+\usepackage{colortbl}
+\usepackage{eso-pic}
+
+% Define a light gray color for section headers
+\definecolor{sectiongray}{rgb}{0.9,0.9,0.9}
+
+% Custom environment for section headers with a gray background
+\newenvironment{sectionbox}[1]{%
+  \par\vspace{1em}%
+  \begin{tcolorbox}[
+    boxsep=0pt,
+    left=6pt,
+    right=6pt,
+    top=3pt,
+    bottom=3pt,
+    arc=0pt,
+    auto outer arc=false,
+    colback=sectiongray,
+    colframe=sectiongray,
+    grow to right by=0pt,
+    grow to left by=0pt,
+    sharp corners
+  ]%
+  \textbf{#1}%
+  \end{tcolorbox}%
+  \vspace{0.5em}%
+}{%
+  \par%
+}
+
+\geometry{margin=1in}
+\graphicspath{{images/}}
+
+\begin{document}
+
+\begin{center}
+    {\Large\textbf{Sumit Shende}} \\
+    \href{mailto:Sumitshende022@gmail.com}{Sumitshende022@gmail.com} \quad \textbar \quad \href{tel:+918317282120}{+91-8317282120} \\
+    \vspace{0.1em} % Small vertical space
+    \textbf{Generative AI Engineer}
+\end{center}
+
+\begin{sectionbox}{SUMMARY}
+\end{sectionbox}
+\justify
+Generative AI Engineer with 3+ years of experience in developing and deploying cutting-edge LLM and Generative AI solutions using Python. Expertise in designing, fine-tuning, and integrating LLMs, with a strong focus on RAG architectures, prompt engineering, and conversational AI. Proficient in deep learning frameworks like TensorFlow and PyTorch, natural language processing (NLP), and computer vision. Hands-on experience with cloud platforms (AWS) and MLOps practices. Skilled in database management (MS SQL, MySQL, MongoDB) and version control (Git). Proven ability to deliver innovative, data-driven Gen AI solutions and collaborate effectively in fast-paced environments.
+
+\begin{sectionbox}{TECHNICAL SKILLS}
+\end{sectionbox}
+\begin{itemize}
+    \item \textbf{Languages}- (Python, SQL)
+    \item \textbf{Generative AI \& ML}- (Large Language Models (LLM), RAG, Fine-tuning, Prompt Engineering, Conversational AI, Deep Learning, NLP, Computer Vision, Transformer Architectures, MLOps)
+    \item \textbf{ML Tools} - (PyTorch, TensorFlow, Hugging Face, Langchain, NLTK, OpenAI API, AWS Sagemaker)
+    \item \textbf{Databases \& Vector Stores}- (MS SQL, PostgreSQL, MySQL, MongoDB, Redis, Pinecone, ChromaDB)
+    \item \textbf{Cloud Technologies}- (Amazon Web Services (AWS))
+    \item \textbf{Tools \& Platforms} - (Git)
+\end{itemize}
+
+\begin{sectionbox}{EXPERIENCE DETAILS}
+\end{sectionbox}
+\justify
+Currently working at ANUTHAM TECHNOLOGIES PRIVATE LIMITED as a Generative AI Engineer \hfill May 2022 to Present
+
+\begin{sectionbox}{PROJECTS}
+\end{sectionbox}
+\begin{itemize}
+    \item \textbf{Generative AI-Powered Personalized Marketing \& Content Engine} | Python, LLMs (GPT/BERT), RAG, Langchain, Pinecone, SQL
+    \begin{itemize}
+        \item Designed and deployed a Generative AI engine for personalized marketing content, integrating LLMs with RAG to dynamically generate tailored product descriptions and campaign messages. Improved customer engagement by 15\% and conversion rates by 10\% by providing highly relevant content based on user behavior and preferences. Developed a real-time recommendation system leveraging embeddings and vector databases (Pinecone) to deliver contextually aware suggestions, leading to a 5\% uplift in cross-sell opportunities.
+    \end{itemize}
+    \item \textbf{LLM-Powered Intelligent Document Processing \& Fraud Detection} | Python, LLMs (fine-tuned BERT), SpaCy, Neo4j, Graph Neural Networks
+    \begin{itemize}
+        \item Developed an LLM-powered system for intelligent document processing to automate and enhance customer onboarding and fraud risk assessment. Utilized fine-tuned LLMs for advanced information extraction (NER, relation extraction) from unstructured financial documents (bank statements, KYC forms), reducing manual review time by 30\%. Integrated extracted data into a knowledge graph (Neo4j) to build comprehensive customer profiles and identify complex fraud patterns using Graph Neural Networks. Enhanced overall onboarding security and accelerated loan processing, contributing to a 10\% increase in new customer acquisitions.
+    \end{itemize}
+\end{itemize}
+
+\begin{sectionbox}{ACADEMIC DETAILS}
+\end{sectionbox}
+\begin{tabularx}{\textwidth}{l X l l}
+    \toprule
+    \textbf{Examination} & \textbf{University} & \textbf{Year} & \textbf{Percentage} \\
+    \midrule
+    BCA in Computer Application & Nagpur University, Pune & 2018-2021 & 66.21\% \\
+    \bottomrule
+\end{tabularx}
+
+\end{document}

@@ -1,0 +1,294 @@
+import os
+import uuid
+import shutil
+import subprocess
+from pathlib import Path
+from fastapi import FastAPI, HTTPException
+from pydantic import BaseModel
+from google import genai
+
+# ======================
+# CONFIG
+# ======================
+
+# Gemini API
+GEMINI_API_KEY = "AIzaSyB20tW4mzg0_GM9idmIIHE6MUUp9TY1FeQ"
+genai_client = genai.Client(api_key=GEMINI_API_KEY)
+MODEL_NAME = "gemini-2.5-flash"
+
+# Find tectonic.exe in letter-ai folder
+LETTER_AI_DIR = Path(__file__).parent.parent / "letter-ai"
+TECTONIC_PATH = str(LETTER_AI_DIR / "tectonic.exe")
+
+WORK_DIR = "tmp"
+COMPILE_TIMEOUT = 30
+MAX_RETRIES = 3
+
+os.makedirs(WORK_DIR, exist_ok=True)
+
+print(f"Using Tectonic: {TECTONIC_PATH}")
+print(f"Tectonic exists: {os.path.exists(TECTONIC_PATH)}")
+print(f"Gemini API configured")
+
+# ======================
+# APP
+# ======================
+
+app = FastAPI(title="LaTeX PDF Compiler")
+
+# ======================
+# SCHEMA
+# ======================
+
+class PromptRequest(BaseModel):
+    prompt: str
+
+class CompileRequest(BaseModel):
+    latex: str
+
+class CompileResponse(BaseModel):
+    success: bool
+    pdf_path: str | None = None
+    error: str | None = None
+    latex: str | None = None  # Return corrected LaTeX if retried
+
+class GenerateResponse(BaseModel):
+    success: bool
+    latex: str | None = None
+    error: str | None = None
+
+# ======================
+# UTILS
+# ======================
+
+def run_tectonic(tex_path: str, cwd: str):
+    try:
+        result = subprocess.run(
+            [TECTONIC_PATH, "-X", "compile", tex_path],
+            cwd=cwd,
+            timeout=COMPILE_TIMEOUT,
+            check=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+        )
+        print(f"Tectonic stdout: {result.stdout.decode('utf-8', errors='ignore')}")
+    except subprocess.TimeoutExpired:
+        raise RuntimeError("LaTeX compilation timed out")
+    except subprocess.CalledProcessError as e:
+        stderr = e.stderr.decode("utf-8", errors="ignore")
+        print(f"Tectonic error: {stderr}")
+        raise RuntimeError(stderr)
+
+def sanitize_latex(latex: str) -> str:
+    """Context-aware sanitization: only escape in plain text, not in commands/math."""
+    import re
+    
+    begin_doc = latex.find(r"\begin{document}")
+    end_doc = latex.find(r"\end{document}")
+    
+    if begin_doc == -1 or end_doc == -1:
+        return latex
+    
+    preamble = latex[:begin_doc + len(r"\begin{document}")]
+    body = latex[begin_doc + len(r"\begin{document}"):end_doc]
+    ending = latex[end_doc:]
+    
+    # Strategy: Process line by line, skip lines with LaTeX commands
+    lines = body.split('\n')
+    sanitized_lines = []
+    
+    for line in lines:
+        stripped = line.strip()
+        
+        # Skip if line contains LaTeX commands/environments
+        if (stripped.startswith('\\') or  # Command at start
+            r'\begin{' in line or r'\end{' in line or  # Environments
+            r'\[' in line or r'\]' in line or  # Display math
+            r'\section' in line or r'\subsection' in line or  # Sections
+            r'\title' in line or r'\author' in line or  # Metadata
+            r'\item' in line or  # Lists
+            not stripped):  # Empty lines
+            sanitized_lines.append(line)
+            continue
+        
+        # Only escape in plain text lines
+        line = re.sub(r'(?<!\\)\$', r'\\$', line)
+        line = re.sub(r'(?<!\\)&', r'\\&', line)
+        line = re.sub(r'(?<!\\)%', r'\\%', line)
+        line = re.sub(r'(?<!\\)_', r'\\_', line)
+        line = re.sub(r'(?<!\\)#', r'\\#', line)
+        
+        sanitized_lines.append(line)
+    
+    return preamble + '\n'.join(sanitized_lines) + ending
+
+def validate_and_fix_latex(latex: str) -> str:
+    """Aggressive validation: fix common errors that cause compilation failures."""
+    import re
+    
+    # Find body
+    begin_doc = latex.find(r"\begin{document}")
+    end_doc = latex.find(r"\end{document}")
+    
+    if begin_doc == -1 or end_doc == -1:
+        return latex
+    
+    preamble = latex[:begin_doc + len(r"\begin{document}")]
+    body = latex[begin_doc + len(r"\begin{document}"):end_doc]
+    ending = latex[end_doc:]
+    
+    # NUCLEAR OPTION: Escape EVERYTHING, then fix special environments
+    body = re.sub(r'(?<!\\)_', r'\\_', body)
+    body = re.sub(r'(?<!\\)\^', r'\\textasciicircum{}', body)
+    body = re.sub(r'(?<!\\)\$', r'\\$', body)
+    body = re.sub(r'(?<!\\)%', r'\\%', body)
+    body = re.sub(r'(?<!\\)#', r'\\#', body)
+    
+    # Handle & carefully (keep in align*, tabular, array)
+    lines = body.split('\n')
+    fixed_lines = []
+    in_special_env = False
+    
+    for line in lines:
+        # Environments where & is a column/alignment separator
+        if any(env in line for env in [r'\begin{tabular}', r'\begin{align', r'\begin{array}']):
+            in_special_env = True
+        if any(env in line for env in [r'\end{tabular}', r'\end{align', r'\end{array}']):
+            in_special_env = False
+            fixed_lines.append(line)
+            continue
+        
+        # Escape & outside special environments
+        if not in_special_env and '&' in line:
+            line = re.sub(r'(?<!\\)&', r'\\&', line)
+        
+        fixed_lines.append(line)
+    
+    body = '\n'.join(fixed_lines)
+    
+    # Clean up any double-escaping
+    body = body.replace(r'\\\\_', r'\\_')
+    body = body.replace(r'\\\\$', r'\\$')
+    body = body.replace(r'\\\\%', r'\\%')
+    body = body.replace(r'\\\\#', r'\\#')
+    body = body.replace(r'\\\\&', r'\\&')
+    
+    return preamble + body + ending
+
+# ======================
+# API
+# ======================
+
+@app.post("/compile", response_model=CompileResponse)
+def compile_latex(req: CompileRequest):
+    job_id = str(uuid.uuid4())
+    job_dir = os.path.join(WORK_DIR, job_id)
+    os.makedirs(job_dir, exist_ok=True)
+
+    tex_file = os.path.join(job_dir, "doc.tex")
+    pdf_file = os.path.join(job_dir, "doc.pdf")
+
+    try:
+        # Debug: Print first 500 chars
+        print("=" * 50)
+        print("Received LaTeX (first 500 chars):")
+        print(req.latex[:500])
+        print("=" * 50)
+        
+        # Apply aggressive validation
+        latex_to_compile = validate_and_fix_latex(req.latex)
+        print(f"✓ Validation applied, length: {len(latex_to_compile)}")
+        
+        # Write LaTeX
+        with open(tex_file, "w", encoding="utf-8") as f:
+            f.write(latex_to_compile)
+
+        # Compile
+        run_tectonic("doc.tex", job_dir)
+
+        if not os.path.exists(pdf_file):
+            raise RuntimeError("PDF not generated")
+
+        # Return absolute path
+        abs_pdf_path = os.path.abspath(pdf_file)
+        print(f"PDF generated at: {abs_pdf_path}")
+
+        return {
+            "success": True,
+            "pdf_path": abs_pdf_path
+        }
+
+    except Exception as e:
+        return {
+            "success": False,
+            "error": str(e)
+        }
+
+    finally:
+        # Optional: clean up old jobs later via cron
+        pass
+
+# ======================
+# PROMPT -> LATEX GENERATION
+# ======================
+
+LATEX_GENERATION_PROMPT = """Generate ONLY valid, compilable LaTeX code. No markdown, no explanations.
+
+STRUCTURE:
+\\documentclass{article}
+\\usepackage{geometry}
+\\geometry{margin=1in}
+\\begin{document}
+[content]
+\\end{document}
+
+CRITICAL RULES:
+1. DO NOT use \\usepackage{fontspec} or \\setmainfont
+2. NEVER use _ or ^ outside math mode - use \\_ and \\textasciicircum{} instead
+3. For subscripts: Use \\textsubscript{2} NOT _2 or H_2O (write H\\textsubscript{2}O)
+4. For file names: Use admin\\_panel.txt NOT admin_panel.txt
+5. Escape in text: $ → \\$, & → \\&, % → \\%, _ → \\_, # → \\#
+6. Use \\textbf{} for bold, \\textit{} for italic
+7. For tables: Use \\begin{tabular}{|c|c|} (& separates columns, no escaping needed)
+
+EXAMPLE:
+\\documentclass{article}
+\\begin{document}
+\\section{Science}
+Water is H\\textsubscript{2}O. File: data\\_2024.txt costs \\$50.
+\\end{document}
+
+Generate clean, working LaTeX."""
+
+@app.post("/generate", response_model=GenerateResponse)
+def generate_latex_from_prompt(req: PromptRequest):
+    try:
+        # Concise prompt for speed
+        full_prompt = f"{LATEX_GENERATION_PROMPT}\n\nRequest: {req.prompt}"
+        
+        response = genai_client.models.generate_content(
+            model=MODEL_NAME,
+            contents=full_prompt
+        )
+        
+        if not response or not hasattr(response, 'text') or response.text is None:
+            raise RuntimeError("Gemini returned empty response")
+        
+        latex = response.text.strip()
+        latex = latex.replace("```latex", "").replace("```", "").strip()
+        
+        if not latex:
+            raise RuntimeError("Generated LaTeX is empty")
+        
+        print(f"✓ Generated {len(latex)} chars (validation happens at compile time)")
+        
+        return {"success": True, "latex": latex}
+        
+    except Exception as e:
+        print(f"✗ Generation error: {e}")
+        return {"success": False, "error": str(e)}
+            
+
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8001)
